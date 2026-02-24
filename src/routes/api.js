@@ -32,7 +32,7 @@ router.get('/clients', async (req, res) => {
 
 
 // ✅ modifier client
-router.put('/clients/update/:id', async (req, res) => {
+router.put('/clients/:id', async (req, res) => {
   try {
     const c = await Client.findByIdAndUpdate(
       req.params.id,
@@ -51,7 +51,7 @@ router.put('/clients/update/:id', async (req, res) => {
 
 
 // ✅ supprimer client
-router.delete('/clients/delete/:id', async (req, res) => {
+router.delete('/clients/:id', async (req, res) => {
   try {
     const c = await Client.findByIdAndDelete(req.params.id);
 
@@ -202,7 +202,7 @@ router.get('/ventes', async (req, res) => {
 
 
 // ✅ modifier vente
-router.put('/ventes/update/:id', async (req, res) => {
+router.put('/ventes/:id', async (req, res) => {
   try {
     const { quantite, prix_unitaire } = req.body;
 
@@ -224,7 +224,7 @@ router.put('/ventes/update/:id', async (req, res) => {
 
 
 // ✅ supprimer vente
-router.delete('/ventes/delete/:id', async (req, res) => {
+router.delete('/ventes/:id', async (req, res) => {
   try {
     const v = await Vente.findByIdAndDelete(req.params.id);
 
