@@ -2,7 +2,7 @@ const Vente = require('../models/Vente');
 
 
 // =====================================================
-// VENTES PAR JOUR
+// ✅ VENTES PAR JOUR (TRI RÉCENT → ANCIEN)
 // =====================================================
 async function venteParJour(req, res) {
   try {
@@ -24,10 +24,13 @@ async function venteParJour(req, res) {
           total_qte: { $sum: "$quantite" }
         }
       },
-      { $sort: { _id: 1 } }
+
+      // 🔥 TRI DU PLUS RÉCENT AU PLUS ANCIEN
+      { $sort: { _id: -1 } }
     ]);
 
     res.json(agg);
+
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -36,7 +39,7 @@ async function venteParJour(req, res) {
 
 
 // =====================================================
-// VENTES PAR MOIS
+// ✅ VENTES PAR MOIS (TRI RÉCENT → ANCIEN)
 // =====================================================
 async function venteParMois(req, res) {
   try {
@@ -58,10 +61,13 @@ async function venteParMois(req, res) {
           total_qte: { $sum: "$quantite" }
         }
       },
-      { $sort: { _id: 1 } }
+
+      // 🔥 TRI DU PLUS RÉCENT AU PLUS ANCIEN
+      { $sort: { _id: -1 } }
     ]);
 
     res.json(agg);
+
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -70,7 +76,7 @@ async function venteParMois(req, res) {
 
 
 // =====================================================
-// ✅ STATISTIQUE PAR ROULEAU (CORRIGÉ)
+// ✅ STATISTIQUE PAR ROULEAU (VERSION FINALE CORRIGÉE)
 // =====================================================
 async function parRouleau(req, res) {
   try {
@@ -103,17 +109,24 @@ async function parRouleau(req, res) {
         }
       },
 
-      // ✅ IMPORTANT : inclure COMMENT
+      // 🔥 PROJECTION CORRIGÉE (TRÈS IMPORTANT)
       {
         $project: {
           rouleau: {
             _id: "$rouleau._id",
             date_achat: "$rouleau.date_achat",
             quantite_produite: "$rouleau.quantite_produite",
-            comment: "$rouleau.comment"   // ✅ AJOUT CRITIQUE
+            comment: "$rouleau.comment" // ✅ DESIGNATION OK
           },
           total_vendu: 1,
           total_montant: 1
+        }
+      },
+
+      // 🔥 TRI PAR DATE D’ACHAT (RÉCENT → ANCIEN)
+      {
+        $sort: {
+          "rouleau.date_achat": -1
         }
       }
 
@@ -128,6 +141,9 @@ async function parRouleau(req, res) {
 
 
 
+// =====================================================
+// EXPORTS
+// =====================================================
 module.exports = {
   venteParJour,
   venteParMois,
